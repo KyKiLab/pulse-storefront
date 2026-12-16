@@ -40,7 +40,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run start -- --port ${PORT}`,
     url: `http://localhost:${PORT}`,
-    env: { WOOCOMMERCE_STORE_URL: STORE_URL },
+    // SITE_URL is set as in production, so link previews do not depend on request headers.
+    env: { WOOCOMMERCE_STORE_URL: STORE_URL, SITE_URL: `http://localhost:${PORT}` },
     // A running server could still hold catalogue data from before the seed.
     reuseExistingServer: false,
     timeout: 240_000,

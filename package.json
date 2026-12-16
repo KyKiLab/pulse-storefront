@@ -1,0 +1,44 @@
+{
+  "name": "pulse-storefront",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A headless storefront for WooCommerce built on the public Store API.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "backend:start": "cd backend && wp-env start",
+    "backend:stop": "cd backend && wp-env stop",
+    "backend:destroy": "cd backend && wp-env destroy",
+    "backend:seed": "cd backend && wp-env run cli -- wp eval-file wp-content/pulse-backend/seed.php"
+  },
+  "dependencies": {
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanitize-html": "^2.18.2",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.2",
+    "@wordpress/env": "^12.4.1",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

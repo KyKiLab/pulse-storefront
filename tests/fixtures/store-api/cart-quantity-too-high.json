@@ -1,0 +1,14 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8",
+    "cart-token": "recorded.cart.token"
+  },
+  "body": {
+    "code": "invalid_quantity",
+    "message": "The maximum quantity of &quot;Kenya AA 250g&quot; allowed in the cart is 2",
+    "data": {
+      "status": 400
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8",
+    "cart-token": "recorded.cart.token"
+  },
+  "body": {
+    "code": "woocommerce_rest_product_out_of_stock",
+    "message": "You cannot add &quot;Paper filters (100 pack)&quot; to the cart because the product is out of stock.",
+    "data": {
+      "status": 400
+    }
+  }
+}

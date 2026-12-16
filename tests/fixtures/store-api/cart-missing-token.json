@@ -1,0 +1,14 @@
+{
+  "status": 401,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8",
+    "cart-token": "recorded.cart.token"
+  },
+  "body": {
+    "code": "woocommerce_rest_missing_nonce",
+    "message": "Missing the Nonce header. This endpoint requires a valid nonce.",
+    "data": {
+      "status": 401
+    }
+  }
+}

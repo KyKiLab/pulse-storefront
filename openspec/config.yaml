@@ -1,0 +1,24 @@
+schema: spec-driven
+
+# Project context: constraints an agent cannot infer from the code.
+context: |
+  Pulse Storefront is a headless storefront for WooCommerce built with Next.js (App Router) and TypeScript in strict mode.
+  It is a separate front-end application: WordPress and WooCommerce only serve data.
+  Data source: the public WooCommerce Store API (/wp-json/wc/store/v1/) and nothing else.
+  Never use WooCommerce REST API keys, application passwords or any other store credential in this app.
+  The shopper's cart is identified by a Store API Cart-Token. The token is kept in an httpOnly cookie and
+  every Store API call is made on the server, so the browser never talks to WordPress directly.
+  Guest checkout only. Payment methods without card data only (bank transfer, cash on delivery, cheque).
+  Local and CI backend: wp-env with WooCommerce and a seed script in /backend (the same demo coffee shop as the Store Pulse plugin).
+  Platform: Next.js 16, React 19, Node.js 22, WooCommerce 10.9+.
+  Next.js changes fast: before using caching, routing or server-action APIs, read the docs for the installed version.
+  Quality gates: ESLint, TypeScript (no errors), Vitest, Playwright end-to-end tests against wp-env, all run in GitHub Actions.
+  Write all artifacts in English.
+
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always state what is out of scope
+  tasks:
+    - Break tasks into chunks of at most 2 hours
+    - Every feature group lands its own tests and README section

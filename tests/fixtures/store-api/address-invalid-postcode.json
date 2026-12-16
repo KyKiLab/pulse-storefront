@@ -1,0 +1,24 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8",
+    "cart-token": "recorded.cart.token"
+  },
+  "body": {
+    "code": "rest_invalid_param",
+    "message": "Invalid parameter(s): shipping_address",
+    "data": {
+      "status": 400,
+      "params": {
+        "shipping_address": "The provided postcode / ZIP is not valid"
+      },
+      "details": {
+        "shipping_address": {
+          "code": "invalid_postcode",
+          "message": "The provided postcode / ZIP is not valid",
+          "data": null
+        }
+      }
+    }
+  }
+}

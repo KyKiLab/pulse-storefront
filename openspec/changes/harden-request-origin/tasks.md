@@ -16,7 +16,7 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:e2e`, and verify the GitHub Actions workflow is green on the pull request
+- [x] 3.1 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `npm run test:e2e`, and verify the GitHub Actions workflow is green on the pull request
 
 ## Workflow follow-up
 

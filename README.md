@@ -278,13 +278,23 @@ The project was built spec first with [OpenSpec](https://github.com/Fission-AI/O
 The behaviour was written down as requirements and scenarios, and every scenario
 has a test with the same name.
 
-The change that produced this first version is
-[`openspec/changes/add-storefront-mvp/`](openspec/changes/add-storefront-mvp/):
+The current specifications are in [`openspec/specs/storefront/`](openspec/specs/storefront/):
+[store connection](openspec/specs/storefront/store-connection/spec.md),
+[catalogue](openspec/specs/storefront/catalog/spec.md),
+[cart](openspec/specs/storefront/cart/spec.md) and
+[checkout](openspec/specs/storefront/checkout/spec.md).
 
-- [`proposal.md`](openspec/changes/add-storefront-mvp/proposal.md): why the project exists and what is in and out of scope;
-- [`design.md`](openspec/changes/add-storefront-mvp/design.md): the technical decisions and their trade-offs;
-- the specifications: [store connection](openspec/changes/add-storefront-mvp/specs/storefront/store-connection/spec.md), [catalogue](openspec/changes/add-storefront-mvp/specs/storefront/catalog/spec.md), [cart](openspec/changes/add-storefront-mvp/specs/storefront/cart/spec.md) and [checkout](openspec/changes/add-storefront-mvp/specs/storefront/checkout/spec.md);
-- [`tasks.md`](openspec/changes/add-storefront-mvp/tasks.md): the implementation steps, each with its own check.
+Each finished change is kept in [`openspec/changes/archive/`](openspec/changes/archive/)
+with its proposal, design and task list:
+
+- [`2026-12-16-add-storefront-mvp`](openspec/changes/archive/2026-12-16-add-storefront-mvp/) produced the first version:
+  - [`proposal.md`](openspec/changes/archive/2026-12-16-add-storefront-mvp/proposal.md): why the project exists and what is in and out of scope;
+  - [`design.md`](openspec/changes/archive/2026-12-16-add-storefront-mvp/design.md): the technical decisions and their trade-offs;
+  - [`tasks.md`](openspec/changes/archive/2026-12-16-add-storefront-mvp/tasks.md): the implementation steps, each with its own check.
+- [`2026-12-16-harden-request-origin`](openspec/changes/archive/2026-12-16-harden-request-origin/) followed a code review.
+  The storefront stopped trusting request headers for the shopper's IP address and for its own public address
+  ([`proposal.md`](openspec/changes/archive/2026-12-16-harden-request-origin/proposal.md),
+  [`design.md`](openspec/changes/archive/2026-12-16-harden-request-origin/design.md)).
 
 ## License
 

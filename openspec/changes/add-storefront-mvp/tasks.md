@@ -46,7 +46,7 @@
 
 - [x] 6.1 Add one full-journey Playwright test (browse, filter, choose variation, add to cart, check out, confirmation, order exists in WooCommerce) and verify it passes against a freshly seeded backend
 - [x] 6.2 Add an automated accessibility check (axe) on the product list, product page, cart and checkout, and verify there are no critical or serious violations
-- [ ] 6.3 Add a GitHub Actions workflow running ESLint, typecheck, Vitest, build and Playwright against wp-env, and verify it is green on a pull request
+- [x] 6.3 Add a GitHub Actions workflow running ESLint, typecheck, Vitest, build and Playwright against wp-env, and verify it is green on a pull request
 - [x] 6.4 Add LICENSE, a README intro and a "How this was built" section linking to the OpenSpec change, and verify all README links resolve and no image points to a missing file
 
 ## Workflow follow-up

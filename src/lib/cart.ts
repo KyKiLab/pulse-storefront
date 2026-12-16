@@ -2,7 +2,8 @@ import "server-only";
 
 import { cookies, headers } from "next/headers";
 
-import { getStoreUrl } from "@/lib/config";
+import { shopperIp } from "@/lib/client-ip";
+import { getStoreUrl, getTrustedIpHeader } from "@/lib/config";
 import { CART_COOKIE } from "@/lib/cookie-names";
 import { toCartView, type CartView } from "@/lib/cart-model";
 import { StoreApiError, storeApi, type StoreApiRequest } from "@/lib/store-api";
@@ -46,16 +47,10 @@ async function writeToken(token: string): Promise<void> {
   });
 }
 
-/**
- * The shopper's IP address, passed on to the store so that Store API rate
- * limiting (when the store has it switched on) counts shoppers and not this server.
- */
+/** The shopper's IP address to pass on to the store, when a trusted header is configured. */
 async function clientIp(): Promise<string | undefined> {
-  const requestHeaders = await headers();
-  const candidate =
-    requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    requestHeaders.get("x-real-ip")?.trim();
-  return candidate && /^[0-9a-fA-F:.]{3,45}$/.test(candidate) ? candidate : undefined;
+  const trustedHeader = getTrustedIpHeader();
+  return trustedHeader ? shopperIp(await headers(), trustedHeader) : undefined;
 }
 
 /**

@@ -70,13 +70,15 @@ WOOCOMMERCE_STORE_URL=http://localhost:8890 npm run start
 
 ## Configuration
 
-The storefront has one setting.
+The storefront needs one setting. Two more are optional and matter in production.
 
-| Setting | Example | Meaning |
-| --- | --- | --- |
-| `WOOCOMMERCE_STORE_URL` | `http://localhost:8890` or `https://shop.example.com` | The address of the WordPress site that runs WooCommerce, without `/wp-json`. |
+| Setting | Required | Example | Meaning |
+| --- | --- | --- | --- |
+| `WOOCOMMERCE_STORE_URL` | yes | `http://localhost:8890` or `https://shop.example.com` | The address of the WordPress site that runs WooCommerce, without `/wp-json`. |
+| `SITE_URL` | no, but set it in production | `https://storefront.example.com` | The public address of the storefront itself, without a path. Used for the absolute addresses in link previews. |
+| `TRUSTED_CLIENT_IP_HEADER` | no | `x-real-ip` | The request header your hosting sets with the visitor's IP address. Only needed when the store limits Store API requests. See [Store API rate limiting](#store-api-rate-limiting). |
 
-Set it as an environment variable, as in the commands above, or put it in a
+Set them as environment variables, as in the commands above, or put them in a
 file named `.env.local` in the project root, which Next.js reads on start and
 git ignores:
 
@@ -84,17 +86,29 @@ git ignores:
 WOOCOMMERCE_STORE_URL=http://localhost:8890
 ```
 
-The server reads the setting when it starts. If it is missing or is not an
-`http` or `https` address, the server stops with a message that names
-`WOOCOMMERCE_STORE_URL`. The value is never sent to the browser.
+In production, with all three:
+
+```bash
+WOOCOMMERCE_STORE_URL=https://shop.example.com \
+SITE_URL=https://storefront.example.com \
+TRUSTED_CLIENT_IP_HEADER=x-real-ip \
+npm run start
+```
+
+The server reads the settings when it starts. If the store URL is missing, or
+any setting has an unusable value, the server stops with a message that names
+the setting. No setting is ever sent to the browser.
+
+**Set `SITE_URL` in production.** Link previews need the full address of their
+image. Without the setting the storefront works that address out from the
+request's `Host` and `X-Forwarded-Host` headers, which a visitor can set to
+anything unless your hosting overwrites them. With the setting, those headers
+are ignored. On localhost you can leave it out.
 
 ### Store API rate limiting
 
 WooCommerce can limit how often one visitor calls the Store API. It is off by
-default. All Store API calls come from the storefront's server, so without
-further setup the store would count every shopper as one visitor. The storefront
-therefore passes the shopper's IP address on in the `X-Forwarded-For` header.
-If you switch rate limiting on, also switch on its proxy support in the store:
+default. If you switch it on, also switch on its proxy support in the store:
 
 ```php
 add_filter( 'woocommerce_store_api_rate_limit_options', function ( $options ) {
@@ -103,6 +117,32 @@ add_filter( 'woocommerce_store_api_rate_limit_options', function ( $options ) {
 	return $options;
 } );
 ```
+
+All Store API calls come from the storefront's server, so the store only sees
+shoppers as separate visitors when the storefront passes each shopper's IP
+address on. It does that only when you name the header to read the address
+from in `TRUSTED_CLIENT_IP_HEADER`.
+
+**Without `TRUSTED_CLIENT_IP_HEADER` no address is passed on**, and a store with
+rate limiting counts all shoppers as one visitor. This is on purpose. A visitor
+can send any request header, including `X-Forwarded-For`, so reading the address
+from a header that your hosting does not set itself would let anyone step
+around the limit by sending a new address with every request.
+
+A header is safe to name when both are true:
+
+- your hosting platform or reverse proxy sets it on every request and overwrites whatever the visitor sent;
+- visitors cannot reach the storefront except through that platform or proxy.
+
+The header must hold exactly one IP address. If it is missing or holds a list,
+no address is passed on.
+
+| Hosting | Header to name | Notes |
+| --- | --- | --- |
+| Vercel | `x-real-ip` | Vercel sets it to the visitor's address and does not forward addresses supplied from outside. See [Vercel request headers](https://vercel.com/docs/headers/request-headers). |
+| Cloudflare in front of your server | `cf-connecting-ip` | Holds one address. Do not name `x-forwarded-for`: Cloudflare appends to the value the visitor sent. Make sure your server accepts connections only from Cloudflare, for example with [Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/). See [Cloudflare HTTP headers](https://developers.cloudflare.com/fundamentals/reference/http-headers/). |
+| nginx in front of `npm run start` | `x-real-ip` | Add `proxy_set_header X-Real-IP $remote_addr;` to the nginx configuration. Do not use [`$proxy_add_x_forwarded_for`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#var_proxy_add_x_forwarded_for): it appends to the value the visitor sent. |
+| The server is reached directly | leave it unset | No header can be trusted. |
 
 ## The demo backend
 

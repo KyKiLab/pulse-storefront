@@ -230,6 +230,26 @@ test.describe("Catalogue pages can be found and shared", () => {
     expect(picture.headers()["content-type"]).toContain("image/png");
   });
 
+  test("Forged host header: link previews use the configured site address", async ({ request, baseURL }) => {
+    // The test server runs with SITE_URL set to its own address (see playwright.config.ts).
+    const forged = {
+      Host: "evil.example",
+      "X-Forwarded-Host": "evil.example",
+      "X-Forwarded-Proto": "https",
+    };
+
+    const product = await request.get(`/product/${PRODUCTS.kenya.slug}`, { headers: forged });
+    expect(product.status()).toBe(200);
+    const productHtml = await product.text();
+    const image = productHtml.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? "";
+    expect(image.startsWith(`${baseURL}/store-media/`)).toBe(true);
+    expect(productHtml).not.toContain("evil.example");
+
+    const listHtml = await (await request.get("/", { headers: forged })).text();
+    expect(listHtml).toContain(`<meta property="og:image" content="${baseURL}/og-image"`);
+    expect(listHtml).not.toContain("evil.example");
+  });
+
   test("the address of the store never appears in a catalogue page", async ({ request }) => {
     for (const path of ["/", `/product/${PRODUCTS.kenya.slug}`]) {
       const html = await (await request.get(path)).text();

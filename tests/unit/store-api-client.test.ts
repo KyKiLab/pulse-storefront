@@ -55,6 +55,20 @@ describe("Store API client: requests", () => {
     expect(init.body).toBe('{"id":1,"quantity":1}');
     expect(init.credentials).toBeUndefined();
   });
+
+  it("sends no forwarding header when there is no shopper address", async () => {
+    const { client, fetchMock } = clientFor("cart-one-item");
+    await client.request("/cart", { cartToken: "token-of-this-shopper" });
+    await client.request("/cart", { cartToken: "token-of-this-shopper", clientIp: undefined });
+
+    for (const call of fetchMock.mock.calls) {
+      const [, init] = call as unknown as [URL, RequestInit];
+      expect(init.headers).toEqual({
+        Accept: "application/json",
+        "Cart-Token": "token-of-this-shopper",
+      });
+    }
+  });
 });
 
 describe("Store API client: answers", () => {

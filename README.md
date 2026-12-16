@@ -1,5 +1,7 @@
 # Pulse Storefront
 
+[![CI](https://github.com/KyKiLab/pulse-storefront/actions/workflows/ci.yml/badge.svg)](https://github.com/KyKiLab/pulse-storefront/actions/workflows/ci.yml)
+
 A headless storefront for WooCommerce, built with Next.js 16 on the public
 [WooCommerce Store API](https://developer.woocommerce.com/docs/apis/store-api/) alone.
 
@@ -274,27 +276,27 @@ openspec/                The specification this project was built from
 
 ## How this was built
 
-The project was built spec first with [OpenSpec](https://github.com/Fission-AI/OpenSpec).
-The behaviour was written down as requirements and scenarios, and every scenario
-has a test with the same name.
+Pulse Storefront was built spec-first with [OpenSpec](https://github.com/Fission-AI/OpenSpec).
+Every change starts as a proposal, specs, a design and a task list, and those are
+reviewed before any code is written. Every scenario in the specs has a test with the same name.
 
-The current specifications are in [`openspec/specs/storefront/`](openspec/specs/storefront/):
-[store connection](openspec/specs/storefront/store-connection/spec.md),
-[catalogue](openspec/specs/storefront/catalog/spec.md),
-[cart](openspec/specs/storefront/cart/spec.md) and
-[checkout](openspec/specs/storefront/checkout/spec.md).
+- The current specs are in [openspec/specs/storefront/](openspec/specs/storefront/):
+  [store connection](openspec/specs/storefront/store-connection/spec.md),
+  [catalogue](openspec/specs/storefront/catalog/spec.md),
+  [cart](openspec/specs/storefront/cart/spec.md) and
+  [checkout](openspec/specs/storefront/checkout/spec.md).
+- The first change is archived, with its proposal, design and tasks, in
+  [openspec/changes/archive/2026-12-16-add-storefront-mvp/](openspec/changes/archive/2026-12-16-add-storefront-mvp/).
+  Its code landed in [pull request #1](https://github.com/KyKiLab/pulse-storefront/pull/1).
+- The second change followed a code review: the storefront stopped trusting request headers
+  for the shopper's IP address and for its own public address. It is archived in
+  [openspec/changes/archive/2026-12-16-harden-request-origin/](openspec/changes/archive/2026-12-16-harden-request-origin/),
+  and its code landed in [pull request #2](https://github.com/KyKiLab/pulse-storefront/pull/2).
+- The code was written with AI coding agents (Claude) and reviewed by the author.
+- Every pull request runs ESLint, the TypeScript check, the Vitest unit tests, a production
+  build and the Playwright end-to-end tests against a real WooCommerce in GitHub Actions.
 
-Each finished change is kept in [`openspec/changes/archive/`](openspec/changes/archive/)
-with its proposal, design and task list:
-
-- [`2026-12-16-add-storefront-mvp`](openspec/changes/archive/2026-12-16-add-storefront-mvp/) produced the first version:
-  - [`proposal.md`](openspec/changes/archive/2026-12-16-add-storefront-mvp/proposal.md): why the project exists and what is in and out of scope;
-  - [`design.md`](openspec/changes/archive/2026-12-16-add-storefront-mvp/design.md): the technical decisions and their trade-offs;
-  - [`tasks.md`](openspec/changes/archive/2026-12-16-add-storefront-mvp/tasks.md): the implementation steps, each with its own check.
-- [`2026-12-16-harden-request-origin`](openspec/changes/archive/2026-12-16-harden-request-origin/) followed a code review.
-  The storefront stopped trusting request headers for the shopper's IP address and for its own public address
-  ([`proposal.md`](openspec/changes/archive/2026-12-16-harden-request-origin/proposal.md),
-  [`design.md`](openspec/changes/archive/2026-12-16-harden-request-origin/design.md)).
+Built by [Kate Kulikova](https://katekulikova.dev).
 
 ## License
 

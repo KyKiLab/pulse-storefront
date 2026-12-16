@@ -1,0 +1,13 @@
+{
+  "status": 404,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8"
+  },
+  "body": {
+    "code": "woocommerce_rest_invalid_order",
+    "message": "Invalid order ID.",
+    "data": {
+      "status": 404
+    }
+  }
+}

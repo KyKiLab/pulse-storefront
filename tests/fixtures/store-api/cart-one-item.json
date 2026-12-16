@@ -1,0 +1,215 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8",
+    "cart-token": "recorded.cart.token"
+  },
+  "body": {
+    "items": [
+      {
+        "key": "f2217062e9a397a1dca429e7d70bc6ca",
+        "parent_item_key": null,
+        "id": 149,
+        "type": "simple",
+        "quantity": 1,
+        "quantity_limits": {
+          "minimum": 1,
+          "maximum": 2,
+          "multiple_of": 1,
+          "editable": true
+        },
+        "name": "Kenya AA 250g",
+        "short_description": "<p>Blackcurrant and grapefruit from a small lot. Nearly gone.</p>",
+        "description": "<p>Blackcurrant and grapefruit from a small lot. Nearly gone. Part of the Pulse Coffee demo range: small batches, clear labels and no surprises at the checkout.</p>",
+        "sku": "PC-KENYA",
+        "low_stock_remaining": 2,
+        "backorders_allowed": false,
+        "show_backorder_badge": false,
+        "sold_individually": false,
+        "permalink": "http://localhost:8890/product/kenya-aa-250g/",
+        "images": [
+          {
+            "id": 148,
+            "src": "http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g.jpg",
+            "thumbnail": "http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-300x300.jpg",
+            "srcset": "http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g.jpg 800w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-300x300.jpg 300w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-150x150.jpg 150w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-768x768.jpg 768w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-600x600.jpg 600w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-100x100.jpg 100w",
+            "sizes": "(max-width: 800px) 100vw, 800px",
+            "thumbnail_srcset": "http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-300x300.jpg 300w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-150x150.jpg 150w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-768x768.jpg 768w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-600x600.jpg 600w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g-100x100.jpg 100w, http://localhost:8890/wp-content/uploads/2026/12/pulse-kenya-aa-250g.jpg 800w",
+            "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+            "name": "Kenya AA 250g",
+            "alt": "Kenya AA 250g"
+          }
+        ],
+        "variation": [],
+        "item_data": [],
+        "prices": {
+          "price": "1600",
+          "regular_price": "1600",
+          "sale_price": "1600",
+          "price_range": null,
+          "currency_code": "USD",
+          "currency_symbol": "$",
+          "currency_minor_unit": 2,
+          "currency_decimal_separator": ".",
+          "currency_thousand_separator": ",",
+          "currency_prefix": "$",
+          "currency_suffix": "",
+          "raw_prices": {
+            "precision": 6,
+            "price": "16000000",
+            "regular_price": "16000000",
+            "sale_price": "16000000"
+          }
+        },
+        "totals": {
+          "line_subtotal": "1600",
+          "line_subtotal_tax": "0",
+          "line_total": "1600",
+          "line_total_tax": "0",
+          "currency_code": "USD",
+          "currency_symbol": "$",
+          "currency_minor_unit": 2,
+          "currency_decimal_separator": ".",
+          "currency_thousand_separator": ",",
+          "currency_prefix": "$",
+          "currency_suffix": ""
+        },
+        "catalog_visibility": "visible",
+        "extensions": {}
+      }
+    ],
+    "coupons": [],
+    "fees": [],
+    "totals": {
+      "total_items": "1600",
+      "total_items_tax": "0",
+      "total_fees": "0",
+      "total_fees_tax": "0",
+      "total_discount": "0",
+      "total_discount_tax": "0",
+      "total_shipping": "500",
+      "total_shipping_tax": "0",
+      "total_price": "2100",
+      "total_tax": "0",
+      "tax_lines": [],
+      "currency_code": "USD",
+      "currency_symbol": "$",
+      "currency_minor_unit": 2,
+      "currency_decimal_separator": ".",
+      "currency_thousand_separator": ",",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "shipping_address": {
+      "first_name": "",
+      "last_name": "",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "GB",
+      "phone": ""
+    },
+    "billing_address": {
+      "first_name": "",
+      "last_name": "",
+      "company": "",
+      "address_1": "",
+      "address_2": "",
+      "city": "",
+      "state": "",
+      "postcode": "",
+      "country": "GB",
+      "email": "",
+      "phone": ""
+    },
+    "needs_payment": true,
+    "needs_shipping": true,
+    "payment_requirements": [
+      "products"
+    ],
+    "has_calculated_shipping": true,
+    "shipping_rates": [
+      {
+        "package_id": 0,
+        "name": "Shipment",
+        "destination": {
+          "address_1": "",
+          "address_2": "",
+          "city": "",
+          "state": "",
+          "postcode": "",
+          "country": "GB"
+        },
+        "items": [
+          {
+            "key": "f2217062e9a397a1dca429e7d70bc6ca",
+            "name": "Kenya AA 250g",
+            "quantity": 1
+          }
+        ],
+        "shipping_rates": [
+          {
+            "rate_id": "flat_rate:5",
+            "name": "Flat rate",
+            "description": "",
+            "delivery_time": "",
+            "price": "500",
+            "taxes": "0",
+            "instance_id": 5,
+            "method_id": "flat_rate",
+            "meta_data": [
+              {
+                "key": "Items",
+                "value": "Kenya AA 250g &times; 1"
+              }
+            ],
+            "selected": true,
+            "currency_code": "USD",
+            "currency_symbol": "$",
+            "currency_minor_unit": 2,
+            "currency_decimal_separator": ".",
+            "currency_thousand_separator": ",",
+            "currency_prefix": "$",
+            "currency_suffix": ""
+          },
+          {
+            "rate_id": "local_pickup:6",
+            "name": "Local pickup",
+            "description": "",
+            "delivery_time": "",
+            "price": "0",
+            "taxes": "0",
+            "instance_id": 6,
+            "method_id": "local_pickup",
+            "meta_data": [
+              {
+                "key": "Items",
+                "value": "Kenya AA 250g &times; 1"
+              }
+            ],
+            "selected": false,
+            "currency_code": "USD",
+            "currency_symbol": "$",
+            "currency_minor_unit": 2,
+            "currency_decimal_separator": ".",
+            "currency_thousand_separator": ",",
+            "currency_prefix": "$",
+            "currency_suffix": ""
+          }
+        ]
+      }
+    ],
+    "items_count": 1,
+    "items_weight": 0,
+    "cross_sells": [],
+    "errors": [],
+    "payment_methods": [
+      "bacs",
+      "cod"
+    ],
+    "extensions": {}
+  }
+}
